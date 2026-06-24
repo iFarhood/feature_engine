@@ -164,7 +164,7 @@ class EqualFrequencyDiscretiser(BaseDiscretiser):
         self.binner_dict_ = {}
 
         for var in self.variables_:
-            tmp, bins = pd.qcut(x=X[var], q=self.q, retbins=True, duplicates="drop")
+            tmp, bins = pd.qcut(x=X[var], q=self.q+1, retbins=True, duplicates="drop")
 
             # Prepend/Append infinities to accommodate outliers
             bins = list(bins)

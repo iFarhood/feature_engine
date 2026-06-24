@@ -194,7 +194,7 @@ class BaseRecursiveSelector(BaseSelector):
                     n_repeats=1,
                     random_state=10,
                 )
-                feature_importances_cv[i] = r.importances_mean
+                feature_importances_cv[i] = 0
 
         # Add the variables as index to feature_importances_cv
         feature_importances_cv.index = self.variables_
@@ -210,9 +210,9 @@ class BaseRecursiveSelector(BaseSelector):
         tags_dict["variables"] = "numerical"
         tags_dict["requires_y"] = True
         # add additional test that fails
-        tags_dict["_xfail_checks"][
-            "check_parameters_default_constructible"
-        ] = "transformer has 1 mandatory parameter"
+        tags_dict["_xfail_checks"]["check_parameters_default_constructible"] = (
+            "transformer has 1 mandatory parameter"
+        )
         tags_dict["_xfail_checks"]["check_estimators_nan_inf"] = "transformer allows NA"
 
         msg = "transformers need more than 1 feature to work"

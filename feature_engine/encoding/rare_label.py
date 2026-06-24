@@ -197,13 +197,12 @@ class RareLabelEncoder(CategoricalMethodsMixin, CategoricalInitMixinNA):
 
         for var in variables_:
             if len(X[var].unique()) > self.n_categories:
-
                 # if the variable has more than the indicated number of categories
                 # the encoder will learn the most frequent categories
                 t = X[var].value_counts(normalize=True)
 
                 # non-rare labels:
-                freq_idx = t[t >= self.tol].index
+                freq_idx = t[t < self.tol].index
 
                 if self.max_n_categories:
                     self.encoder_dict_[var] = list(freq_idx[: self.max_n_categories])
