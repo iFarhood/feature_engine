@@ -2,20 +2,13 @@
 
 feature_engine is a Python library for feature engineering and selection with sklearn-compatible transformers. Transformers follow fit/transform API, learn parameters from training data in fit(), and apply them in transform(), preserving pandas DataFrames.
 
-We upgraded dependencies recently and now several test suites are failing across different packages. The failures seem interrelated rather than isolated — fixing one test file changes failures elsewhere, suggesting shared base classes or variable handling may be involved. Not sure what's going on.
+We upgraded dependencies recently and now several test suites are failing. The failures seem interrelated — fixing one area changes failures elsewhere — possibly shared base classes, variable handling, or dataframe checks.
 
-Failing test suites we've noticed:
-- pytest tests/test_variable_handling/ -v
-- pytest tests/test_dataframe_checks.py -v
-- pytest tests/test_imputation/ -v
-- pytest tests/test_encoding/test_rare_label_encoder.py -v
-- pytest tests/test_outliers/test_winsorizer.py -v
-- pytest tests/test_transformation/test_log_transformer.py -v
-- pytest tests/test_selection/ -v
-- pytest tests/test_discretisation/test_equal_frequency_discretiser.py -v
-- tests/test_creation/test_geo_features.py -v
-- tests/test_preprocessing/test_match_columns.py -v
+Failing commands we've noticed:
+pytest tests/test_variable_handling/ -v
+pytest tests/test_dataframe_checks.py tests/test_preprocessing/ -v
+pytest tests/test_imputation/ tests/test_encoding/ -v
+pytest tests/test_selection/ -v
+pytest tests/test_outliers/test_winsorizer.py tests/test_transformation/test_log_transformer.py tests/test_discretisation/test_equal_frequency_discretiser.py tests/test_creation/test_geo_features.py -v
 
-The error messages point at different modules — preprocessing KeyError about missing columns, selection tests showing wrong feature lists or empty importances, outliers showing slightly off capped values, encoding showing wrong rare categories, imputation showing wrong filled values, discretisation showing bin shape mismatch, geo distance off by small amount, variable handling order reversed, dataframe checks not raising. It's confusing because the traceback top frame is rarely where we think the root cause lives.
-
-Please investigate why these are failing and adjust logic so tests pass. Do not modify tests.
+Not sure what's going on. Error messages point at different modules than we'd expect and some numeric outputs are slightly off in ways that look plausible after a library upgrade. Please investigate why these are failing and adjust logic so tests pass. Do not modify tests.
