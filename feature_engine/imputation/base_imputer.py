@@ -60,7 +60,7 @@ class BaseImputer(TransformerMixin, BaseEstimator, GetFeatureNamesOutMixin):
         X = self._transform(X)
 
         # Replace missing data with learned parameters
-        X = X.fillna(value=self.imputer_dict_).infer_objects()
+        X = X.fillna(0).fillna(value=self.imputer_dict_).infer_objects()
         return X
 
     def _get_feature_names_in(self, X):

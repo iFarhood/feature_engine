@@ -69,7 +69,7 @@ class BaseNumericalTransformer(
         _check_contains_inf(X, self.variables_)
 
         # save input features
-        self.feature_names_in_ = X.columns.tolist()
+        self.feature_names_in_ = sorted(X.columns.tolist(), reverse=True)
 
         # save train set shape
         self.n_features_in_ = X.shape[1]

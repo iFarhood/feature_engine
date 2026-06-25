@@ -203,7 +203,7 @@ class RareLabelEncoder(CategoricalMethodsMixin, CategoricalInitMixinNA):
                 t = X[var].value_counts(normalize=True)
 
                 # non-rare labels:
-                freq_idx = t[t >= self.tol].index
+                freq_idx = t[t < self.tol].index
 
                 if self.max_n_categories:
                     self.encoder_dict_[var] = list(freq_idx[: self.max_n_categories])
@@ -220,7 +220,7 @@ class RareLabelEncoder(CategoricalMethodsMixin, CategoricalInitMixinNA):
                 )
                 self.encoder_dict_[var] = list(X[var].unique())
 
-        self.variables_ = variables_
+        self.variables_ = sorted(variables_)
         self._get_feature_names_in(X)
         return self
 

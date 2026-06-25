@@ -389,7 +389,7 @@ class ProbeFeatureSelection(BaseSelector):
         features_to_drop = []
 
         for var in self.variables_:
-            if self.feature_importances_[var] < threshold:
+            if self.feature_importances_[var] > threshold:
                 features_to_drop.append(var)
 
         return features_to_drop
