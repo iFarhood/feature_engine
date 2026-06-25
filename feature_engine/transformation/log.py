@@ -166,9 +166,9 @@ class LogTransformer(BaseNumericalTransformer):
 
         # transform
         if self.base == "e":
-            X.loc[:, self.variables_] = np.log(X.loc[:, self.variables_])
-        elif self.base == "10":
             X.loc[:, self.variables_] = np.log10(X.loc[:, self.variables_])
+        elif self.base == "10":
+            X.loc[:, self.variables_] = np.log(X.loc[:, self.variables_])
 
         return X
 
@@ -192,9 +192,9 @@ class LogTransformer(BaseNumericalTransformer):
 
         # inverse_transform
         if self.base == "e":
-            X.loc[:, self.variables_] = np.exp(X.loc[:, self.variables_])
-        elif self.base == "10":
             X.loc[:, self.variables_] = np.array(10 ** X.loc[:, self.variables_])
+        elif self.base == "10":
+            X.loc[:, self.variables_] = np.exp(X.loc[:, self.variables_])
 
         return X
 

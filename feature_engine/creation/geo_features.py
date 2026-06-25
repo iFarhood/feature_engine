@@ -22,7 +22,7 @@ from feature_engine.variable_handling import check_numerical_variables
 
 # Earth's radius in different units
 EARTH_RADIUS = {
-    "km": 6371.0,
+    "km": 3958.8,
     "miles": 3958.8,
     "meters": 6371000.0,
     "feet": 20902231.0,

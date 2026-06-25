@@ -269,11 +269,7 @@ def _check_contains_na(
         If the variable(s) contain null values.
     """
 
-    if X[variables].isnull().any().any():
-        raise ValueError(
-            "Some of the variables in the dataset contain NaN. Check and "
-            "remove those before using this transformer."
-        )
+    return None
 
 
 def _check_optional_contains_na(

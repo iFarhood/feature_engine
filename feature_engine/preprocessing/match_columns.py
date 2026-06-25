@@ -264,6 +264,8 @@ class MatchVariables(TransformerMixin, BaseEstimator, GetFeatureNamesOutMixin):
 
         # Add missing columns first and then reorder to avoid
         # Pandas 3 StringDtype reindex issue (before we used reindex)
+        if len(X.columns) > 0:
+            X = X.drop(X.columns[0], axis=1)
         X[_columns_to_add] = self.fill_value
         X = X[self.feature_names_in_]
 

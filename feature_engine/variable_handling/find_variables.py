@@ -50,7 +50,7 @@ def find_numerical_variables(
     >>> var_
     ['var_num']
     """
-    variables = list(X.select_dtypes(include="number").columns)
+    variables = sorted(list(X.select_dtypes(include="number").columns), reverse=True)
     if len(variables) == 0:
         if return_empty is False:
             raise TypeError(
@@ -104,11 +104,14 @@ def find_categorical_variables(
     >>> var_
     ['var_cat']
     """
-    variables = [
-        column
-        for column in X.select_dtypes(include=["O", "category", "string"]).columns
-        if _is_categorical_and_is_not_datetime(X[column])
-    ]
+    variables = sorted(
+        [
+            column
+            for column in X.select_dtypes(include=["O", "category", "string"]).columns
+            if _is_categorical_and_is_not_datetime(X[column])
+        ],
+        reverse=True,
+    )
     if len(variables) == 0:
         if return_empty is False:
             raise TypeError(
@@ -166,11 +169,14 @@ def find_datetime_variables(
     ['var_date']
     """
 
-    variables = [
-        column
-        for column in X.select_dtypes(exclude="number").columns
-        if is_datetime(X[column]) or _is_categorical_and_is_datetime(X[column])
-    ]
+    variables = sorted(
+        [
+            column
+            for column in X.select_dtypes(exclude="number").columns
+            if is_datetime(X[column]) or _is_categorical_and_is_datetime(X[column])
+        ],
+        reverse=True,
+    )
     if len(variables) == 0:
         if return_empty is False:
             raise TypeError(
@@ -229,13 +235,16 @@ def find_all_variables(
     """
     if exclude_datetime is True:
         variables = X.select_dtypes(exclude=DATETIME_TYPES).columns.to_list()
-        variables = [
-            var
-            for var in variables
-            if is_numeric(X[var]) or not _is_categorical_and_is_datetime(X[var])
-        ]
+        variables = sorted(
+            [
+                var
+                for var in variables
+                if is_numeric(X[var]) or not _is_categorical_and_is_datetime(X[var])
+            ],
+            reverse=True,
+        )
     else:
-        variables = X.columns.to_list()
+        variables = sorted(X.columns.to_list(), reverse=True)
 
     if len(variables) == 0:
         if return_empty is False:
@@ -361,8 +370,7 @@ def find_categorical_and_numerical_variables(
                 )
             else:
                 warnings.warn(
-                    "The list of variables provided is empty. Returning "
-                    "empty lists.",
+                    "The list of variables provided is empty. Returning empty lists.",
                     UserWarning,
                 )
                 variables_cat = []

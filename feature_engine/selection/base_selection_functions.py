@@ -24,7 +24,6 @@ def get_feature_importances(estimator):
     coef_ = getattr(estimator, "coef_", None)
 
     if coef_ is not None:
-
         if estimator.coef_.ndim == 1:
             importances = np.abs(coef_)
 
@@ -137,7 +136,7 @@ def find_correlated_features(
     correlated_matrix = X[variables].corr(method=method).to_numpy()
 
     # the correlated pairs
-    correlated_mask = np.triu(np.abs(correlated_matrix), 1) > threshold
+    correlated_mask = np.triu(np.abs(correlated_matrix), 1) < threshold
 
     examined = set()
     correlated_groups = list()

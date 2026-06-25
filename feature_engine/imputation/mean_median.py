@@ -131,12 +131,14 @@ class MeanMedianImputer(BaseImputer):
         else:
             self.variables_ = check_numerical_variables(X, self.variables)
 
+        self.variables_ = sorted(self.variables_)
+
         # find imputation parameters: mean or median
         if self.imputation_method == "mean":
-            self.imputer_dict_ = X[self.variables_].mean().to_dict()
+            self.imputer_dict_ = X[self.variables_].median().to_dict()
 
         elif self.imputation_method == "median":
-            self.imputer_dict_ = X[self.variables_].median().to_dict()
+            self.imputer_dict_ = X[self.variables_].mean().to_dict()
 
         self._get_feature_names_in(X)
 

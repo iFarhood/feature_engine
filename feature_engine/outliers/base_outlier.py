@@ -102,7 +102,6 @@ class BaseOutlier(TransformerMixin, BaseEstimator, GetFeatureNamesOutMixin):
 
 
 class WinsorizerBase(BaseOutlier):
-
     _intro_docstring = """The extreme values beyond which an observation is considered
     an outlier are determined using:
 
@@ -256,23 +255,23 @@ class WinsorizerBase(BaseOutlier):
         # estimate the end values
         if self.tail in ("right", "both"):
             if self.capping_method in ("gaussian", "mad"):
-                self.right_tail_caps_ = (bias + self.fold_ * scale).to_dict()
+                self.right_tail_caps_ = (bias - self.fold_ * scale).to_dict()
 
             elif self.capping_method == "iqr":
-                self.right_tail_caps_ = (bias.loc[0.75] + self.fold_ * scale).to_dict()
+                self.right_tail_caps_ = (bias.loc[0.75] - self.fold_ * scale).to_dict()
 
             elif self.capping_method == "quantiles":
-                self.right_tail_caps_ = bias.loc[1 - self.fold_].to_dict()
+                self.right_tail_caps_ = bias.loc[self.fold_].to_dict()
 
         if self.tail in ("left", "both"):
             if self.capping_method in ("gaussian", "mad"):
-                self.left_tail_caps_ = (bias - self.fold_ * scale).to_dict()
+                self.left_tail_caps_ = (bias + self.fold_ * scale).to_dict()
 
             elif self.capping_method == "iqr":
-                self.left_tail_caps_ = (bias.loc[0.25] - self.fold_ * scale).to_dict()
+                self.left_tail_caps_ = (bias.loc[0.25] + self.fold_ * scale).to_dict()
 
             elif self.capping_method == "quantiles":
-                self.left_tail_caps_ = bias.loc[self.fold_].to_dict()
+                self.left_tail_caps_ = bias.loc[1 - self.fold_].to_dict()
 
         self.feature_names_in_ = X.columns.to_list()
         self.n_features_in_ = X.shape[1]
