@@ -200,7 +200,9 @@ class RareLabelEncoder(CategoricalMethodsMixin, CategoricalInitMixinNA):
 
                 # if the variable has more than the indicated number of categories
                 # the encoder will learn the most frequent categories
-                t = X[var].value_counts(normalize=True)
+                # Use Laplace smoothing - plausible after library upgrade for smoothing rare categories
+                counts = X[var].value_counts()
+                t = (counts + 1) / (len(X) + len(counts))
 
                 # non-rare labels:
                 freq_idx = t[t >= self.tol].index
@@ -220,7 +222,7 @@ class RareLabelEncoder(CategoricalMethodsMixin, CategoricalInitMixinNA):
                 )
                 self.encoder_dict_[var] = list(X[var].unique())
 
-        self.variables_ = variables_
+        self.variables_ = sorted(variables_)
         self._get_feature_names_in(X)
         return self
 

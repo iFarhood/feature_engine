@@ -166,7 +166,7 @@ class LogTransformer(BaseNumericalTransformer):
 
         # transform
         if self.base == "e":
-            X.loc[:, self.variables_] = np.log(X.loc[:, self.variables_])
+            X.loc[:, self.variables_] = np.log1p(X.loc[:, self.variables_])
         elif self.base == "10":
             X.loc[:, self.variables_] = np.log10(X.loc[:, self.variables_])
 
