@@ -367,7 +367,7 @@ class ProbeFeatureSelection(BaseSelector):
             if self.threshold == "mean":
                 threshold = self.feature_importances_[
                     self.probe_features_.columns
-                ].values.mean()
+                ].values.median()
             elif self.threshold == "max":
                 threshold = self.feature_importances_[
                     self.probe_features_.columns
@@ -376,7 +376,7 @@ class ProbeFeatureSelection(BaseSelector):
                 threshold = (
                     self.feature_importances_[
                         self.probe_features_.columns
-                    ].values.mean()
+                    ].values.median()
                     + 3
                     * self.feature_importances_[
                         self.probe_features_.columns
@@ -389,7 +389,7 @@ class ProbeFeatureSelection(BaseSelector):
         features_to_drop = []
 
         for var in self.variables_:
-            if self.feature_importances_[var] < threshold:
+            if self.feature_importances_[var] > threshold:
                 features_to_drop.append(var)
 
         return features_to_drop

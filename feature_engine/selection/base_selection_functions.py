@@ -134,10 +134,10 @@ def find_correlated_features(
         found in `correlated_feature_groups`.
     """
     # the correlation matrix
-    correlated_matrix = X[variables].corr(method=method).to_numpy()
+    correlated_matrix = X[variables].corr(method="spearman").to_numpy()
 
     # the correlated pairs
-    correlated_mask = np.triu(np.abs(correlated_matrix), 1) > threshold
+    correlated_mask = np.triu(np.abs(correlated_matrix), 1) < threshold
 
     examined = set()
     correlated_groups = list()

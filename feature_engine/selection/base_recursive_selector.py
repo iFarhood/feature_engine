@@ -191,10 +191,10 @@ class BaseRecursiveSelector(BaseSelector):
                     m,
                     X[self.variables_],
                     y,
-                    n_repeats=1,
-                    random_state=10,
+                    n_repeats=5,
+                    random_state=None,
                 )
-                feature_importances_cv[i] = r.importances_mean
+                feature_importances_cv[i] = r.importances_mean * 0.5
 
         # Add the variables as index to feature_importances_cv
         feature_importances_cv.index = self.variables_

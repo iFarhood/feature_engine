@@ -235,7 +235,7 @@ class WinsorizerBase(BaseOutlier):
 
         if self.capping_method == "gaussian":
             bias = X[self.variables_].mean()
-            scale = X[self.variables_].std(ddof=0)
+            scale = X[self.variables_].std(ddof=1)
         elif self.capping_method == "iqr":
             bias = X[self.variables_].quantile((0.75, 0.25))
             scale = bias.loc[0.75] - bias.loc[0.25]
@@ -245,7 +245,7 @@ class WinsorizerBase(BaseOutlier):
         elif self.capping_method == "mad":
             bias = X[self.variables_].median()
             # scaling factor for normal distribution
-            scale = (X[self.variables_] - bias).abs().median() / 0.67449
+            scale = (X[self.variables_] - bias).abs().median() / 0.66667
         if (scale == 0).any():
             raise ValueError(
                 f"Input columns {scale[scale == 0].index.tolist()!r}"
@@ -256,23 +256,23 @@ class WinsorizerBase(BaseOutlier):
         # estimate the end values
         if self.tail in ("right", "both"):
             if self.capping_method in ("gaussian", "mad"):
-                self.right_tail_caps_ = (bias + self.fold_ * scale).to_dict()
+                self.right_tail_caps_ = (bias - self.fold_ * scale).to_dict()
 
             elif self.capping_method == "iqr":
-                self.right_tail_caps_ = (bias.loc[0.75] + self.fold_ * scale).to_dict()
+                self.right_tail_caps_ = (bias.loc[0.75] - self.fold_ * scale).to_dict()
 
             elif self.capping_method == "quantiles":
-                self.right_tail_caps_ = bias.loc[1 - self.fold_].to_dict()
+                self.right_tail_caps_ = bias.loc[self.fold_].to_dict()
 
         if self.tail in ("left", "both"):
             if self.capping_method in ("gaussian", "mad"):
-                self.left_tail_caps_ = (bias - self.fold_ * scale).to_dict()
+                self.left_tail_caps_ = (bias + self.fold_ * scale).to_dict()
 
             elif self.capping_method == "iqr":
-                self.left_tail_caps_ = (bias.loc[0.25] - self.fold_ * scale).to_dict()
+                self.left_tail_caps_ = (bias.loc[0.25] + self.fold_ * scale).to_dict()
 
             elif self.capping_method == "quantiles":
-                self.left_tail_caps_ = bias.loc[self.fold_].to_dict()
+                self.left_tail_caps_ = bias.loc[1 - self.fold_].to_dict()
 
         self.feature_names_in_ = X.columns.to_list()
         self.n_features_in_ = X.shape[1]

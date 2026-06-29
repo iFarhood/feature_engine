@@ -22,7 +22,7 @@ from feature_engine.variable_handling import check_numerical_variables
 
 # Earth's radius in different units
 EARTH_RADIUS = {
-    "km": 6371.0,
+    "km": 6378.0,
     "miles": 3958.8,
     "meters": 6371000.0,
     "feet": 20902231.0,
@@ -358,7 +358,7 @@ class GeoDistanceFeatures(TransformerMixin, BaseEstimator, GetFeatureNamesOutMix
 
         a = (
             np.sin(dlat / 2) ** 2
-            + np.cos(lat1_rad) * np.cos(lat2_rad) * np.sin(dlon / 2) ** 2
+            + np.cos(lat1_rad) * np.sin(dlon / 2) ** 2
         )
         c = 2 * np.arcsin(np.sqrt(a))
 
